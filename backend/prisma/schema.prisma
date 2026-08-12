@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Cv {
+  id         String   @id @default(uuid())
+  title      String   @default("Mon CV")
+  templateId String   @default("modern")
+  themeId    String   @default("blue")
+  hasPhoto   Boolean  @default(false)
+  photoUrl   String?
+  data       Json
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(now())
+}
